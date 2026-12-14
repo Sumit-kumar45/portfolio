@@ -60,6 +60,7 @@ def home(request):
     return render(request, "home.html", {
         "projects": Project.objects.all(),
         "skill_groups": groups,
+        "resume_url": default_storage.url("resume.pdf"),
     })
 
 
