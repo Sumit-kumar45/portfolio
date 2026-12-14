@@ -1,132 +1,90 @@
 {% load static %}
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <title>Sumitraj Kumar | Portfolio</title>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Sumitraj Kumar — Python developer building web applications and exploring AI, machine learning and data science.">
+  <meta property="og:title" content="Sumitraj Kumar — Developer Portfolio">
+  <meta property="og:description" content="Python development, thoughtful web applications and applied AI exploration.">
+  <title>Sumitraj Kumar — Developer & AI/ML</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/phase4.css' %}">
 </head>
-
 <body>
-  <!-- ✅ Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="#">Sumitraj Kumar</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-          <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell" id="top">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Sumitraj Kumar home"><span class="brand-mark">S<span>.</span></span><span class="brand-name">SUMITRAJ KUMAR</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#work">Work</a><a href="{% url 'ai_lab' %}">AI Lab</a><a href="#capabilities">Capabilities</a><a href="#about">About</a><a href="#contact" class="nav-contact">Let's talk <span>↗</span></a>
+      </nav>
+    </header>
 
-  <div class="container my-5 text-center pt-5">
+    <main id="main">
+      <section class="hero section-wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> PYTHON DEVELOPER <span class="eyebrow-divider">/</span> AI & DATA EXPLORER</p>
+          <h1 id="hero-title">Building useful<br><span class="headline-muted">things with</span><br><span class="headline-accent">code & curiosity.</span></h1>
+          <p class="hero-description">I'm Sumitraj — a developer focused on Python and web applications, with a growing interest in artificial intelligence, machine learning and data-driven products.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">Explore my work <span>↘</span></a>
+            <a class="button button-quiet" href="mailto:sumitraj20102004@gmail.com">Get in touch <span>↗</span></a>
+          </div>
+          <div class="hero-footnote"><span>BASED IN INDIA</span><span class="footnote-line"></span><span>BUILDING · LEARNING · ITERATING</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Abstract code-inspired graphic">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+          <div class="visual-core"><span class="core-bracket">{ }</span><span class="core-caption">THINK · BUILD · ITERATE</span></div>
+          <span class="orbit-label label-top">PYTHON</span><span class="orbit-label label-right">AI / ML</span><span class="orbit-label label-bottom">WEB SYSTEMS</span>
+          <span class="visual-index">FIG. 01 — CREATIVE SYSTEMS</span>
+        </div>
+      </section>
 
-    <!-- ✅ About Section -->
-    <section id="about">
-      <h1 class="mb-3">Hi, I'm <span class="text-primary">Sumitraj Kumar</span></h1>
-      <p class="lead mx-auto" style="max-width: 800px;">
-        A BCA graduate and aspiring web developer skilled in Python, Django, HTML, CSS, and JavaScript. I enjoy
-        building clean, functional websites and am always learning new technologies to grow as a developer.
-      </p>
-    </section>
+      <div class="ticker" aria-label="Areas of focus"><div class="ticker-track"><span>PYTHON DEVELOPMENT</span><i>✳</i><span>WEB ENGINEERING</span><i>✳</i><span>DATA ANALYSIS</span><i>✳</i><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>PYTHON DEVELOPMENT</span><i>✳</i><span>WEB ENGINEERING</span><i>✳</i><span>DATA ANALYSIS</span><i>✳</i><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i></div></div>
 
-    <!-- ✅ Projects Section -->
-    <section id="projects">
-      <h2 class="section-heading">Projects</h2>
-      <div class="row justify-content-center">
-        {% for project in projects %}
-        <div class="col-md-4 d-flex align-items-stretch mb-4">
-          <div class="card h-100 w-100 shadow-sm border-0">
-            {% if project.image and project.image.url %}
-            <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}">
-            {% else %}
-            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712034.png" class="card-img-top" alt="No image">
-            {% endif %}
-            <div class="card-body d-flex flex-column">
-              <h5 class="card-title">{{ project.title }}</h5>
-              <p class="card-text">{{ project.description }}</p>
-              <div class="mt-auto">
-                {% if project.github_link %}
-                <a href="{{ project.github_link }}" class="btn btn-outline-dark btn-sm" target="_blank">GitHub</a>
-                {% endif %}
-                {% if project.live_demo %}
-                <a href="{{ project.live_demo }}" class="btn btn-primary btn-sm ms-2" target="_blank">Live Demo</a>
-                {% endif %}
-              </div>
+      <section class="section-wrap section-block" id="work">
+        <div class="section-heading"><div><p class="eyebrow">01 / SELECTED WORK</p><h2>Projects with<br><span class="headline-muted">a purpose.</span></h2></div><p class="section-intro">A selection of applications and experiments I've built. Each project is an opportunity to solve a problem, learn a system and make something work end to end.</p></div>
+        <div class="project-grid">
+          {% for project in projects %}
+          <article class="project-card{% if project.featured %} project-featured{% endif %}" data-reveal>
+            <div class="project-topline"><span class="project-number">0{{ forloop.counter|stringformat:"d" }}</span><span class="project-category">{{ project.kicker|default:"DEVELOPMENT PROJECT" }}</span><span class="project-arrow">↗</span></div>
+            {% if project.image %}<div class="project-image"><img src="{{ project.image.url }}" alt="Preview of {{ project.title }}" loading="lazy"></div>{% else %}<div class="project-placeholder"><span class="placeholder-symbol">{% if 'chat' in project.title|lower or 'bot' in project.title|lower %}✳{% elif 'antra' in project.title|lower %}⌘{% else %}◈{% endif %}</span><span class="placeholder-label">PROJECT / {{ forloop.counter|stringformat:"02d" }}</span></div>{% endif %}
+            <div class="project-content"><div class="project-title-row"><h3>{{ project.title }}</h3><span class="project-status">{% if project.featured %}FEATURED{% else %}BUILD{% endif %}</span></div><p class="project-description">{{ project.description }}</p>
+              {% if project.highlight_list %}<ul class="project-highlights">{% for item in project.highlight_list %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+              {% if project.stack_list %}<ul class="tech-list">{% for tech in project.stack_list %}<li>{{ tech }}</li>{% endfor %}</ul>{% endif %}
+              <div class="project-links"><a class="case-study-link" href="{% url 'project_detail' project.id %}">Explore case study <span>↗</span></a>{% if project.github_link %}<a href="{{ project.github_link }}" target="_blank" rel="noopener noreferrer">Source code <span>↗</span></a>{% endif %}{% if project.live_demo %}<a href="{{ project.live_demo }}" target="_blank" rel="noopener noreferrer">Live project <span>↗</span></a>{% endif %}</div>
             </div>
+          </article>
+          {% empty %}<p class="empty-state">Projects will appear here once they're added through the Django admin.</p>{% endfor %}
+        </div>
+      </section>
+
+      <section class="capabilities-section" id="capabilities">
+        <div class="section-wrap section-block">
+          <div class="section-heading"><div><p class="eyebrow">02 / TOOLKIT</p><h2>What I work<br><span class="headline-muted">with.</span></h2></div><p class="section-intro">A practical toolkit built through projects, experimentation and continuous learning. I care about understanding how the pieces fit together — not just collecting tools.</p></div>
+          <div class="skills-layout">
+            <div class="skills-lead"><span class="skills-symbol">⌘</span><h3>From interface<br>to intelligence.</h3><p>Building across the stack while exploring how data and machine learning can make software more useful.</p></div>
+            <div class="skills-groups">{% for group in skill_groups %}<div class="skill-group" data-reveal><div class="skill-group-heading"><h3>{{ group.label }}</h3><span>0{{ forloop.counter }}</span></div><div class="skill-items">{% for skill in group.items %}<div class="skill-item"><div><strong>{{ skill.name }}</strong><p>{{ skill.note }}</p></div><span class="skill-level">{{ skill.level }}</span></div>{% endfor %}</div></div>{% endfor %}</div>
           </div>
         </div>
-        {% endfor %}
-      </div>
+      </section>
 
-    </section>
+      <section class="section-wrap section-block about-section" id="about">
+        <div class="section-heading"><div><p class="eyebrow">03 / A LITTLE CONTEXT</p><h2>Curious by nature.<br><span class="headline-muted">Developer by practice.</span></h2></div></div>
+        <div class="about-layout"><div class="about-statement"><span class="quote-mark">“</span><p>I enjoy turning ideas into working software — understanding the problem, shaping the experience and making the underlying system reliable.</p></div><div class="about-details"><p>I completed my Bachelor of Computer Applications in 2024. Since then, I've continued learning by building projects with Python, Django and web technologies, while developing my foundations in AI, machine learning and data analysis.</p><p>I'm especially interested in the space where software engineering meets intelligent systems: applications that are useful, understandable and thoughtfully built.</p><div class="about-facts"><div><span>EDUCATION</span><strong>Bachelor of Computer Applications</strong></div><div><span>PRIMARY FOCUS</span><strong>Python · Web · AI / ML</strong></div></div></div></div>
+      </section>
 
-    <!-- ✅ Skills Section -->
-    <section id="skills" class="bg-white">
-      <h2 class="section-heading">Skills</h2>
-      <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
-        {% for skill in skills %}
-        <span class="badge bg-secondary px-3 py-2 text-uppercase">{{ skill.name }}</span>
-        {% endfor %}
-      </div>
-    </section>
-
-    <!-- ✅ Contact Section -->
-    <section id="contact" class="bg-light text-center">
-      <h2 class="section-heading">Get in Touch</h2>
-      <div class="row justify-content-center gy-4">
-
-        <!-- Email -->
-        <div class="col-md-4 contact-item d-flex flex-column align-items-center">
-          <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" width="36" class="mb-2" alt="Email">
-          <a href="mailto:sumitraj20102004@gmail.com" class="fs-5 text-dark text-decoration-none">
-            sumitraj20102004@gmail.com
-          </a>
-        </div>
-
-        <!-- Phone -->
-        <div class="col-md-4 contact-item d-flex flex-column align-items-center">
-          <img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" width="34" class="mb-2" alt="Phone">
-          <span class="fs-5 text-dark">+91 84858 26552</span>
-        </div>
-
-        <!-- GitHub -->
-        <div class="col-md-4 contact-item d-flex flex-column align-items-center">
-          <img src="https://cdn-icons-png.flaticon.com/512/733/733553.png" width="36" class="mb-2" alt="GitHub">
-          <a href="https://github.com/Sumit-kumar45" target="_blank" class="fs-5 text-dark text-decoration-none">
-            github.com/Sumit-kumar45
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <section id="resume" class="py-5 text-center">
-      <div class="container">
-        <h2 class="section-heading mb-4">Resume</h2>
-        <p class="mb-4">Click below to download my resume:</p>
-        <a href="/media/resume.pdf" class="btn btn-outline-primary btn-lg" download>
-          📄 Download Resume
-        </a>
-      </div>
-    </section>
-
+      <section class="contact-section" id="contact"><div class="section-wrap contact-inner"><p class="eyebrow">04 / HAVE A PROJECT IN MIND?</p><h2>Let's make<br><span>something meaningful.</span></h2><a class="contact-cta" href="mailto:sumitraj20102004@gmail.com">Start a conversation <span>↗</span></a><div class="contact-bottom"><a href="mailto:sumitraj20102004@gmail.com">sumitraj20102004@gmail.com</a><div class="social-links"><a href="https://github.com/Sumit-kumar45" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="/media/resume.pdf" target="_blank" rel="noopener noreferrer">RESUME ↗</a></div></div></div></section>
+    </main>
+    <footer class="site-footer"><div class="section-wrap"><span>© <span id="current-year">2026</span> SUMITRAJ KUMAR</span><span>DESIGNED & BUILT WITH INTENTION</span><a href="#top">BACK TO TOP ↑</a></div></footer>
   </div>
-
-  <!-- ✅ Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  
+  <script src="{% static 'js/main.js' %}" defer></script>
+  <script src="{% static 'js/phase4.js' %}" defer></script>
 </body>
 </html>

@@ -1,0 +1,103 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Sumitraj Kumar's AI and Data Science Lab — practical data exploration, visualization, machine learning foundations and NLP projects.">
+  <title>AI & Data Science Lab | Sumitraj Kumar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/lab.css' %}">
+  <link rel="stylesheet" href="{% static 'css/phase4.css' %}">
+</head>
+<body>
+<div class="site-shell lab-shell" id="top">
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}#top" aria-label="Sumitraj Kumar home"><span class="brand-mark">S<span>.</span></span><span class="brand-name">SUMITRAJ KUMAR</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="lab-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="primary-nav" id="lab-nav" aria-label="Main navigation">
+      <a href="{% url 'home' %}#work">Work</a><a class="nav-active" href="{% url 'ai_lab' %}">AI Lab</a><a href="{% url 'home' %}#capabilities">Capabilities</a><a href="{% url 'home' %}#about">About</a><a href="{% url 'home' %}#contact" class="nav-contact">Let's talk <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="lab-hero section-wrap">
+      <p class="eyebrow"><span class="status-dot"></span> 02 / EXPERIMENTS, DATA & INTELLIGENCE</p>
+      <div class="lab-hero-grid">
+        <div>
+          <h1>The Intelligence<br><span class="headline-accent">Lab.</span></h1>
+          <p class="lab-lede">Exploring data, building useful visualizations and learning how intelligent systems turn information into decisions.</p>
+          <div class="lab-hero-tags"><span>DATA SCIENCE</span><i>·</i><span>MACHINE LEARNING</span><i>·</i><span>NLP</span></div>
+        </div>
+        <div class="lab-orbit" aria-hidden="true"><div class="lab-orbit-ring ring-a"></div><div class="lab-orbit-ring ring-b"></div><div class="lab-orbit-ring ring-c"></div><div class="lab-orbit-core"><span>∑</span><small>DATA → INSIGHT</small></div><b class="lab-orbit-label orbit-python">PYTHON</b><b class="lab-orbit-label orbit-data">DATA</b><b class="lab-orbit-label orbit-model">MODELS</b></div>
+      </div>
+      <div class="lab-note"><span>LEARNING IN PUBLIC</span><span>Practical foundations · Small experiments · Clear explanations</span></div>
+    </section>
+
+    <section class="lab-pillars section-wrap" aria-label="Lab disciplines">
+      <article class="lab-pillar"><span class="lab-pillar-index">01</span><span class="lab-pillar-icon">▦</span><h2>Data analysis</h2><p>Working with structured data, exploring patterns and preparing information for analysis.</p><div class="lab-chip-row"><span>NumPy</span><span>Pandas</span></div></article>
+      <article class="lab-pillar"><span class="lab-pillar-index">02</span><span class="lab-pillar-icon">⌁</span><h2>Visualization</h2><p>Using charts to communicate distributions, comparisons and relationships in data.</p><div class="lab-chip-row"><span>Matplotlib</span><span>Exploration</span></div></article>
+      <article class="lab-pillar"><span class="lab-pillar-index">03</span><span class="lab-pillar-icon">◇</span><h2>Machine learning</h2><p>Building foundations in supervised learning, model evaluation and experimentation.</p><div class="lab-chip-row"><span>ML fundamentals</span><span>Evaluation</span></div></article>
+      <article class="lab-pillar"><span class="lab-pillar-index">04</span><span class="lab-pillar-icon">✳</span><h2>Language & AI</h2><p>Exploring natural-language processing and intent-based chatbot experiences.</p><div class="lab-chip-row"><span>NLTK</span><span>TensorFlow</span></div></article>
+    </section>
+
+    <section class="lab-explorer-section">
+      <div class="section-wrap lab-section-wrap">
+        <div class="lab-section-heading"><div><p class="eyebrow">01 / INTERACTIVE DATA EXPLORER</p><h2>From raw rows<br><span class="headline-muted">to a clearer picture.</span></h2></div><p>Try a small dataset, compare two numeric columns and inspect basic summary statistics. You can also load a CSV from your device.</p></div>
+        <div class="explorer-panel" id="data-explorer">
+          <div class="explorer-topbar"><div><span class="live-dot"></span><strong>DATA EXPLORER</strong><span class="explorer-mode">BROWSER-BASED DEMO</span></div><button class="text-button" id="reset-data" type="button">Reset sample ↺</button></div>
+          <div class="explorer-controls">
+            <label class="upload-control" for="csv-upload"><span>＋</span> Load CSV file<input id="csv-upload" type="file" accept=".csv,text/csv"></label>
+            <label class="field-control">X AXIS<select id="x-column" aria-label="Choose horizontal axis"></select></label>
+            <label class="field-control">Y AXIS<select id="y-column" aria-label="Choose vertical axis"></select></label>
+            <span class="dataset-label" id="dataset-label">Illustrative sample dataset</span>
+          </div>
+          <div class="metric-grid" aria-live="polite">
+            <article class="metric-card"><span>ROWS</span><strong id="metric-rows">20</strong><small>records loaded</small></article>
+            <article class="metric-card"><span>Y MEAN</span><strong id="metric-mean">—</strong><small>average value</small></article>
+            <article class="metric-card"><span>Y MEDIAN</span><strong id="metric-median">—</strong><small>middle value</small></article>
+            <article class="metric-card"><span>PEARSON r</span><strong id="metric-correlation">—</strong><small>X / Y correlation</small></article>
+          </div>
+          <div class="chart-grid">
+            <article class="chart-card"><div class="chart-card-heading"><div><span class="chart-kicker">01 / RELATIONSHIP</span><h3>Scatter plot</h3></div><span class="chart-caption">X vs Y</span></div><div class="chart-stage" id="scatter-stage"><svg id="scatter-chart" role="img" aria-label="Scatter plot of selected numeric columns" viewBox="0 0 640 300"></svg></div><p class="chart-footnote" id="scatter-note">Each point represents one row in the sample data.</p></article>
+            <article class="chart-card"><div class="chart-card-heading"><div><span class="chart-kicker">02 / DISTRIBUTION</span><h3>Value distribution</h3></div><span class="chart-caption">Y values</span></div><div class="chart-stage" id="histogram-stage"><svg id="histogram-chart" role="img" aria-label="Histogram of selected Y values" viewBox="0 0 480 300"></svg></div><p class="chart-footnote">A simple frequency view grouped into equal-width bins.</p></article>
+          </div>
+          <div class="table-card"><div class="chart-card-heading"><div><span class="chart-kicker">03 / DATA PREVIEW</span><h3>First rows</h3></div><span class="chart-caption" id="preview-count">Preview</span></div><div class="table-scroll"><table class="data-table"><thead id="data-head"></thead><tbody id="data-body"></tbody></table></div></div>
+          <p class="privacy-note"><span>ⓘ</span> CSV processing happens locally in your browser. The file is not uploaded to this website. This is a lightweight educational explorer, not a Python runtime or a substitute for a full Pandas / Matplotlib workflow.</p>
+          <p class="explorer-error" id="explorer-error" role="alert" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-learning section-wrap">
+      <div class="lab-section-heading"><div><p class="eyebrow">02 / MACHINE LEARNING NOTES</p><h2>Learning the logic<br><span class="headline-muted">behind the model.</span></h2></div><p>A practical learning map. These are topics to explore and demonstrate through reproducible projects, not claims of production ML experience.</p></div>
+      <div class="learning-grid">
+        <article class="learning-card"><span>01 / DATA</span><h3>Prepare & understand</h3><p>Inspect data types, missing values, distributions and relationships before selecting a modelling approach.</p><div class="learning-tags"><span>NumPy</span><span>Pandas</span></div></article>
+        <article class="learning-card"><span>02 / SUPERVISED LEARNING</span><h3>Learn from examples</h3><p>Understand regression and classification, train/test splits, features, labels and baseline models.</p><div class="learning-tags"><span>Regression</span><span>Classification</span></div></article>
+        <article class="learning-card"><span>03 / EVALUATION</span><h3>Measure what matters</h3><p>Compare predictions with known outcomes and interpret metrics rather than relying on accuracy alone.</p><div class="learning-tags"><span>Metrics</span><span>Validation</span></div></article>
+        <article class="learning-card"><span>04 / ITERATION</span><h3>Improve with evidence</h3><p>Document assumptions, compare experiments and communicate limitations alongside results.</p><div class="learning-tags"><span>Experiments</span><span>Reproducibility</span></div></article>
+      </div>
+    </section>
+
+    <section class="lab-nlp-section">
+      <div class="section-wrap nlp-layout">
+        <div><p class="eyebrow">03 / APPLIED NLP</p><h2>Language is<br><span class="headline-muted">another kind of data.</span></h2><p class="nlp-intro">EduQueryBot is the current AI-related project in this portfolio. It explores college-question handling through training intents, NLP processing and intent matching.</p>
+          {% if eduquery_project %}<a class="button button-primary" href="{% url 'project_detail' eduquery_project.id %}">Explore EduQueryBot <span>↗</span></a>{% endif %}
+        </div>
+        <div class="nlp-flow"><div class="nlp-flow-step"><span>01</span><div><strong>Question input</strong><small>A user asks a college-related question.</small></div></div><i>↓</i><div class="nlp-flow-step"><span>02</span><div><strong>Text processing</strong><small>Natural-language processing with NLTK.</small></div></div><i>↓</i><div class="nlp-flow-step"><span>03</span><div><strong>Intent matching</strong><small>TensorFlow is part of the documented approach.</small></div></div><i>↓</i><div class="nlp-flow-step"><span>04</span><div><strong>Response selection</strong><small>An answer is selected from the configured intent data.</small></div></div><p class="architecture-note">This flow summarizes the project description currently available. Model architecture, training results and evaluation metrics are intentionally not stated without code-level verification.</p></div>
+      </div>
+    </section>
+
+    <section class="lab-next section-wrap"><div><p class="eyebrow">KEEP EXPLORING</p><h2>Good questions lead<br><span class="headline-muted">to better systems.</span></h2></div><div class="lab-next-actions"><a class="button button-quiet" href="{% url 'home' %}#work">Back to selected work <span>↗</span></a><a class="button button-primary" href="{% url 'home' %}#contact">Get in touch <span>↗</span></a></div></section>
+  </main>
+  <footer class="site-footer"><div class="section-wrap"><span>© 2026 SUMITRAJ KUMAR</span><span>DATA · MODELS · ITERATION</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+</div>
+<script src="{% static 'js/main.js' %}" defer></script>
+<script src="{% static 'js/lab.js' %}" defer></script>
+<script src="{% static 'js/phase4.js' %}" defer></script>
+</body>
+</html>

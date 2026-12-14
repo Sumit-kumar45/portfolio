@@ -1,0 +1,38 @@
+/* Phase 4 progressive enhancements — load AFTER style.css and lab.css */
+:root { color-scheme: dark; }
+html { text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+body { min-width: 320px; }
+button, input, select, textarea { font: inherit; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent, #a78bfa);
+  outline-offset: 4px;
+}
+img, video, canvas, svg { max-width: 100%; }
+img { height: auto; }
+/* Prevent wide tables and data visualizations from expanding the viewport. */
+.table-scroll, .data-table-wrap, .chart-wrap, .chart-container, .plot-container,
+.data-preview, .csv-preview, .visualization-panel { max-width: 100%; overflow-x: auto; }
+canvas, svg { max-width: 100%; }
+/* More predictable touch targets. */
+.menu-toggle, .button, .nav-contact, .case-actions a, .project-links a,
+input[type="file"]::file-selector-button, button { touch-action: manipulation; }
+@media (max-width: 700px) {
+  .section-wrap, .site-header { width: min(100% - 32px, 100%); }
+  .hero-actions, .case-actions { flex-wrap: wrap; }
+  .hero-actions .button, .case-actions .button { min-height: 44px; }
+  .project-card, .case-preview, .lab-panel, .data-panel { min-width: 0; }
+  .project-image img, .case-preview img { object-fit: cover; }
+  pre, code { overflow-wrap: anywhere; }
+  .site-header { position: relative; }
+  .primary-nav.is-open { z-index: 50; max-height: calc(100dvh - 76px); overflow-y: auto; }
+}
+@media (max-width: 420px) {
+  .hero h1 { font-size: clamp(42px, 12vw, 54px); }
+  .section-heading h2 { font-size: clamp(36px, 10vw, 44px); }
+  .hero-actions .button { justify-content: space-between; }
+  .skill-item { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

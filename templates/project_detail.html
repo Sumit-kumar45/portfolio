@@ -1,0 +1,60 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="{{ project.title }} — project case study by Sumitraj Kumar.">
+  <title>{{ project.title }} — Case Study | Sumitraj Kumar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/phase4.css' %}">
+</head>
+<body>
+<div class="site-shell case-shell" id="top">
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}#top" aria-label="Sumitraj Kumar home"><span class="brand-mark">S<span>.</span></span><span class="brand-name">SUMITRAJ KUMAR</span></a>
+    <a class="back-link" href="{% url 'home' %}#work">← Back to selected work</a>
+  </header>
+  <main id="main" class="case-main">
+    <section class="case-hero section-wrap">
+      <p class="eyebrow"><span class="status-dot"></span>{{ case_study.eyebrow }}</p>
+      <p class="case-index">PROJECT / {{ project.id|stringformat:"02d" }}</p>
+      <h1>{{ project.title }}</h1>
+      <p class="case-subtitle">{{ case_study.subtitle }}</p>
+      <div class="case-meta">
+        <div><span>TECHNOLOGY</span><strong>{% for item in project.stack_list %}{{ item }}{% if not forloop.last %} · {% endif %}{% empty %}See project details{% endfor %}</strong></div>
+        <div><span>PROJECT TYPE</span><strong>{{ project.kicker|default:"Development project" }}</strong></div>
+      </div>
+      {% if project.image %}<div class="case-preview"><img src="{{ project.image.url }}" alt="{{ project.title }} application preview" loading="lazy" decoding="async"></div>{% elif case_study.preview %}<div class="case-preview"><img src="{% get_media_prefix %}{{ case_study.preview }}" alt="{{ project.title }} application preview"></div>{% endif %}
+      <div class="case-actions">{% if project.github_link %}<a class="button button-primary" href="{{ project.github_link }}" target="_blank" rel="noopener noreferrer">View source code <span>↗</span></a>{% endif %}{% if project.live_demo %}<a class="button button-quiet" href="{{ project.live_demo }}" target="_blank" rel="noopener noreferrer">Open live project <span>↗</span></a>{% endif %}</div>
+    </section>
+
+    <section class="case-section section-wrap">
+      <div class="case-section-label"><span>01</span><span>OVERVIEW</span></div>
+      <div class="case-copy-grid"><h2>The problem<br><span class="headline-muted">to solve.</span></h2><div><p>{{ case_study.problem }}</p><h3>Approach</h3><p>{{ case_study.approach }}</p></div></div>
+    </section>
+
+    {% if case_study.workflow %}<section class="case-section case-workflow-section">
+      <div class="section-wrap"><div class="case-section-label"><span>02</span><span>HOW IT WORKS</span></div><div class="case-section-heading"><h2>From input<br><span class="headline-muted">to outcome.</span></h2><p>A product-level view of the documented user journey.</p></div>
+      <div class="workflow-list">{% for step in case_study.workflow %}<article class="workflow-step"><span class="workflow-number">{{ step.0 }}</span><div><h3>{{ step.1 }}</h3><p>{{ step.2 }}</p></div><span class="workflow-mark">↗</span></article>{% endfor %}</div>
+      <p class="architecture-note">{{ case_study.architecture_note }}</p></div>
+    </section>{% endif %}
+
+    <section class="case-section section-wrap">
+      <div class="case-section-label"><span>03</span><span>IMPLEMENTATION NOTES</span></div><div class="case-copy-grid"><h2>Engineering<br><span class="headline-muted">choices.</span></h2><div><ul class="engineering-list">{% for item in case_study.engineering %}<li>{{ item }}</li>{% endfor %}</ul>{% if project.highlight_list %}<h3>Recorded project features</h3><ul class="engineering-list">{% for item in project.highlight_list %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}</div></div>
+      {% if project.stack_list %}<ul class="tech-list case-tech-list">{% for tech in project.stack_list %}<li>{{ tech }}</li>{% endfor %}</ul>{% endif %}
+    </section>
+
+    <section class="case-learning"><div class="section-wrap"><p class="eyebrow">04 / REFLECTION</p><h2>What this project<br><span class="headline-muted">demonstrates.</span></h2><p>{{ case_study.learning }}</p></div></section>
+
+    <section class="case-next section-wrap"><div><p class="eyebrow">KEEP EXPLORING</p><h2>More selected work.</h2></div><div class="case-next-links">{% for item in other_projects %}<a href="{% url 'project_detail' item.id %}"><span>{{ item.kicker|default:"PROJECT" }}</span><strong>{{ item.title }}</strong><em>Read case study ↗</em></a>{% endfor %}</div></section>
+  </main>
+  <footer class="site-footer"><div class="section-wrap"><span>© 2026 SUMITRAJ KUMAR</span><span>DESIGNED & BUILT WITH INTENTION</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+</div>
+<script src="{% static 'js/phase4.js' %}" defer></script>
+</body>
+</html>
