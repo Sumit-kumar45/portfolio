@@ -1,0 +1,34 @@
+name: Django checks
+
+on:
+  push:
+    branches: [main, production-upgrade]
+  pull_request:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Django system checks
+        env:
+          SECRET_KEY: ci-only-not-a-production-secret
+          DJANGO_DEBUG: "False"
+          DJANGO_ALLOWED_HOSTS: localhost
+          CSRF_TRUSTED_ORIGINS: https://localhost
+        run: python manage.py check
+      - name: Check migration files
+        env:
+          SECRET_KEY: ci-only-not-a-production-secret
+        run: python manage.py makemigrations --check --dry-run
+      - name: Collect static files
+        env:
+          SECRET_KEY: ci-only-not-a-production-secret
+        run: python manage.py collectstatic --noinput
