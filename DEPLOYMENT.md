@@ -36,7 +36,9 @@ Recommended start command:
 python manage.py migrate --noinput && python manage.py bootstrap_admin --optional && python manage.py sync_media_to_supabase --noinput --optional && gunicorn my_portfolio.wsgi
 ```
 
-The optional media-sync flag skips the upload step when Supabase Storage is not configured. Once configured, it uploads the files in the repository's `media/` directory if they are not already present.
+The optional admin-bootstrap flag skips safely when no initial admin credentials are configured. To create the first admin account on a new database, temporarily add `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL` (optional) and `DJANGO_SUPERUSER_PASSWORD` to Render Environment, deploy once, then remove those three variables. The account remains in PostgreSQL after the variables are removed. Never commit the password.
+
+The optional media-sync flag skips the upload step when Supabase Storage is not configured. Once configured, it uploads all files in the repository's `media/` directory if they are not already present.
 
 ## PostgreSQL with Supabase Free
 
