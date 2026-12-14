@@ -15,9 +15,17 @@ class Command(BaseCommand):
             action="store_true",
             help="Do not ask for confirmation.",
         )
+        parser.add_argument(
+            "--optional",
+            action="store_true",
+            help="Exit successfully without syncing when Supabase Storage is not configured.",
+        )
 
     def handle(self, *args, **options):
         if not getattr(settings, "SUPABASE_STORAGE_CONFIGURED", False):
+            if options["optional"]:
+                self.stdout.write("Supabase Storage is not configured; skipping media sync.")
+                return
             raise CommandError(
                 "Supabase Storage is not fully configured. Set all "
                 "SUPABASE_STORAGE_* environment variables before syncing."
