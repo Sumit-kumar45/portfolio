@@ -1,6 +1,6 @@
 # Portfolio deployment notes
 
-This repository supports local SQLite and local media during development, with optional hosted PostgreSQL and Cloudinary media for Render.
+This repository supports local SQLite and local media during development, with optional hosted PostgreSQL and Supabase Storage for Render.
 
 ## Required Render environment variables
 
@@ -11,11 +11,18 @@ Keep credentials in Render Environment only; never commit real secrets.
 - `DJANGO_ALLOWED_HOSTS=portfolio-9hff.onrender.com`
 - `CSRF_TRUSTED_ORIGINS=https://portfolio-9hff.onrender.com`
 
-Optional services:
-- `DATABASE_URL`: PostgreSQL connection URI.
-- `CLOUDINARY_URL`: Cloudinary API environment URL.
+Optional hosted database:
+- `DATABASE_URL`: PostgreSQL connection URI from Supabase.
 
-If either optional variable is absent, the app falls back to SQLite or local filesystem storage. Those fallbacks are not durable on a free Render web service.
+Optional hosted media (all six variables are required to activate this backend):
+- `SUPABASE_STORAGE_ENDPOINT_URL`
+- `SUPABASE_STORAGE_REGION`
+- `SUPABASE_STORAGE_BUCKET`
+- `SUPABASE_STORAGE_ACCESS_KEY_ID`
+- `SUPABASE_STORAGE_SECRET_ACCESS_KEY`
+- `SUPABASE_STORAGE_PUBLIC_URL_BASE`
+
+If the database URI is absent, the app falls back to SQLite. If the storage variables are incomplete, it falls back to local filesystem media. Those local fallbacks are not durable on a free Render web service.
 
 ## Render commands
 
@@ -24,51 +31,51 @@ Build command:
 pip install -r requirements.txt && python manage.py collectstatic --noinput
 ```
 
-Start command when PostgreSQL and Cloudinary are both configured:
+Recommended start command:
 ```sh
-python manage.py migrate --noinput && python manage.py sync_media_to_cloudinary --noinput && gunicorn my_portfolio.wsgi
+python manage.py migrate --noinput && python manage.py sync_media_to_supabase --noinput --optional && gunicorn my_portfolio.wsgi
 ```
 
-Start command when only PostgreSQL is configured:
-```sh
-python manage.py migrate --noinput && gunicorn my_portfolio.wsgi
-```
-
-Do not use the Cloudinary sync command before setting `CLOUDINARY_URL`; it intentionally stops with a clear error when storage is not configured.
+The optional media-sync flag skips the upload step when Supabase Storage is not configured. Once configured, it uploads the files in the repository's `media/` directory if they are not already present.
 
 ## PostgreSQL with Supabase Free
 
-The Free plan currently includes a 500 MB database and 1 GB file storage, but a free project can pause after a week of low activity. It has no automatic backups on the free tier. This is suitable for a personal portfolio or hobby deployment, not a guaranteed always-on production database.
+Supabase Free currently includes a 500 MB Postgres database and 1 GB file storage, with up to two active free projects. Free projects may pause after a week of low activity and the Free plan does not include automatic backups. This is suitable for a personal portfolio or hobby project, not a guaranteed always-on production database.
 
-For a Render-hosted Django service, use the **Session pooler** connection string from Supabase's Connect panel. Render's outbound network should be treated as IPv4-only for this setup; the session pooler is available over IPv4. Use the exact host and username copied from the dashboard rather than constructing them.
+For a Render-hosted Django service, choose the **Session pooler** connection string from Supabase's Connect panel. The shared session pooler is IPv4-accessible. Use the exact host, port, username and database name copied from the dashboard; do not construct the pooler hostname yourself.
 
-1. Create a Supabase project in a region reasonably close to the Render service.
+1. Create a Supabase project.
 2. Set a strong database password and save it securely.
 3. Open Connect and select Session pooler.
-4. Copy the PostgreSQL URI and percent-encode reserved characters in the password.
-5. Add the complete URI to Render as `DATABASE_URL`.
-6. Deploy, then verify that the `migrate` command completes and the homepage responds with HTTP 200.
+4. Copy the PostgreSQL URI. Percent-encode reserved characters in the password.
+5. Add the URI to Render as `DATABASE_URL`.
+6. Deploy and verify migrations complete and the homepage responds with HTTP 200.
 
-The existing Render SQLite database is ephemeral and may not contain important admin-created data. The seeded portfolio projects and skills are recreated by migration 0005. Export any manual changes before switching databases.
+The existing Render SQLite database is ephemeral. Migration 0005 recreates the default portfolio projects and skills on a new database. Export any manually added admin content before switching if you need to retain it.
 
-## Cloudinary media storage
+## Supabase Storage
 
-Cloudinary Free currently includes 25 monthly credits. A credit represents 1,000 transformations or 1 GB of storage or image bandwidth; combined usage consumes credits. Monitor usage in Cloudinary's console.
+1. In Supabase, open Storage and create a bucket named `portfolio-media`.
+2. Make the bucket public so project images can be read by site visitors.
+3. Open Storage > Configuration > S3 and enable the S3 protocol.
+4. Generate an S3 access key and secret key. These credentials have broad server-side storage access and must never be exposed in browser code or committed to GitHub.
+5. Copy the S3 endpoint and region exactly from the dashboard.
+6. Add these Render environment variables:
+   - `SUPABASE_STORAGE_ENDPOINT_URL`: the S3 endpoint shown by Supabase, usually using the `.storage.supabase.co/storage/v1/s3` host.
+   - `SUPABASE_STORAGE_REGION`: exact region identifier shown in S3 settings.
+   - `SUPABASE_STORAGE_BUCKET=portfolio-media`
+   - `SUPABASE_STORAGE_ACCESS_KEY_ID`: generated S3 access key.
+   - `SUPABASE_STORAGE_SECRET_ACCESS_KEY`: generated S3 secret.
+   - `SUPABASE_STORAGE_PUBLIC_URL_BASE`: `https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/portfolio-media`
+7. Deploy. The start command uploads the tracked media assets. Check every project card, case-study image and resume link on the public site.
 
-1. Create a Cloudinary account.
-2. Copy the API environment URL from the Cloudinary console.
-3. Add it to Render as `CLOUDINARY_URL`.
-4. Deploy the storage configuration.
-5. Run `python manage.py sync_media_to_cloudinary --noinput` once to upload project image files included in the repository's `media/` directory.
-6. Check every project thumbnail and case-study preview before considering the migration complete.
-
-New image uploads through Django admin will use Cloudinary when `CLOUDINARY_URL` is present. Keep your Cloudinary API URL private.
+The storage backend uses a public bucket for read access and server-only S3 credentials for uploads. Do not place those credentials in JavaScript or HTML.
 
 ## Data and media migration notes
 
-The migration helper uploads local tracked media files to Cloudinary using the existing names stored on each project. It skips assets that already exist in the cloud and reports local files it cannot find. It does not delete local files.
+The seeded portfolio projects and skills are recreated by migration 0005. The media sync helper uploads files from the repository's `media/` directory to Supabase Storage and skips files already present. It does not delete local files.
 
-Do not remove old local media until every asset has been checked on the public site.
+Do not remove the local `media/` files until every image and the public resume link have been checked on the live site.
 
 ## SEO endpoints
 
