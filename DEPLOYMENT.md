@@ -33,7 +33,7 @@ pip install -r requirements.txt && python manage.py collectstatic --noinput
 
 Recommended start command:
 ```sh
-python manage.py migrate --noinput && python manage.py sync_media_to_supabase --noinput --optional && gunicorn my_portfolio.wsgi
+python manage.py migrate --noinput && python manage.py bootstrap_admin --optional && python manage.py sync_media_to_supabase --noinput --optional && gunicorn my_portfolio.wsgi
 ```
 
 The optional media-sync flag skips the upload step when Supabase Storage is not configured. Once configured, it uploads the files in the repository's `media/` directory if they are not already present.
