@@ -10,15 +10,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get(
     "SECRET_KEY",
-    "django-insecure-local-development-only-not-for-production"
+    "django-insecure-local-development-only-not-for-production",
 )
 DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() == "true"
 
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get(
-        "DJANGO_ALLOWED_HOSTS",
-        "localhost,127.0.0.1"
+        "DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1"
     ).split(",")
     if host.strip()
 ]
@@ -48,8 +47,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
-    "cloudinary_storage",
-    "cloudinary",
+    "storages",
     "app",
     "django_bootstrap5",
 ]
@@ -90,6 +88,7 @@ if DATABASE_URL:
         "default": dj_database_url.parse(
             DATABASE_URL,
             conn_max_age=600,
+            conn_health_checks=True,
             ssl_require=not DEBUG,
         )
     }
@@ -117,18 +116,60 @@ STATIC_URL = "/static/"
 STATICFILES_DIRS = [os.path.join(BASE_DIR, "static")]
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 
-CLOUDINARY_URL = os.environ.get("CLOUDINARY_URL", "").strip()
-if CLOUDINARY_URL:
-    DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
-    STORAGES = {
-        "default": {"BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage"},
-        "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
+SUPABASE_STORAGE_ENDPOINT_URL = os.environ.get(
+    "SUPABASE_STORAGE_ENDPOINT_URL", ""
+).strip()
+SUPABASE_STORAGE_REGION = os.environ.get(
+    "SUPABASE_STORAGE_REGION", ""
+).strip()
+SUPABASE_STORAGE_BUCKET = os.environ.get(
+    "SUPABASE_STORAGE_BUCKET", ""
+).strip()
+SUPABASE_STORAGE_ACCESS_KEY_ID = os.environ.get(
+    "SUPABASE_STORAGE_ACCESS_KEY_ID", ""
+).strip()
+SUPABASE_STORAGE_SECRET_ACCESS_KEY = os.environ.get(
+    "SUPABASE_STORAGE_SECRET_ACCESS_KEY", ""
+).strip()
+SUPABASE_STORAGE_PUBLIC_URL_BASE = os.environ.get(
+    "SUPABASE_STORAGE_PUBLIC_URL_BASE", ""
+).strip()
+
+SUPABASE_STORAGE_CONFIGURED = all([
+    SUPABASE_STORAGE_ENDPOINT_URL,
+    SUPABASE_STORAGE_REGION,
+    SUPABASE_STORAGE_BUCKET,
+    SUPABASE_STORAGE_ACCESS_KEY_ID,
+    SUPABASE_STORAGE_SECRET_ACCESS_KEY,
+    SUPABASE_STORAGE_PUBLIC_URL_BASE,
+])
+
+if SUPABASE_STORAGE_CONFIGURED:
+    default_storage = {
+        "BACKEND": "app.storage.SupabaseMediaStorage",
+        "OPTIONS": {
+            "bucket_name": SUPABASE_STORAGE_BUCKET,
+            "endpoint_url": SUPABASE_STORAGE_ENDPOINT_URL,
+            "region_name": SUPABASE_STORAGE_REGION,
+            "access_key": SUPABASE_STORAGE_ACCESS_KEY_ID,
+            "secret_key": SUPABASE_STORAGE_SECRET_ACCESS_KEY,
+            "addressing_style": "path",
+            "querystring_auth": False,
+            "file_overwrite": True,
+            "default_acl": None,
+        },
     }
 else:
-    STORAGES = {
-        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
-        "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
+    default_storage = {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
     }
+
+STORAGES = {
+    "default": default_storage,
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+    },
+}
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
