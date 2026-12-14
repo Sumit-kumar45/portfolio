@@ -1,20 +1,21 @@
 # Portfolio deployment notes
 
-## Environment variables
+This repository supports local SQLite and local media during development, with optional hosted PostgreSQL and Cloudinary media for Render.
 
-Keep credentials in Render Environment, never in GitHub.
+## Required Render environment variables
 
-Required for the Render web service:
-- SECRET_KEY: a newly generated Django secret.
-- DJANGO_DEBUG=False
-- DJANGO_ALLOWED_HOSTS=portfolio-9hff.onrender.com
-- CSRF_TRUSTED_ORIGINS=https://portfolio-9hff.onrender.com
+Keep credentials in Render Environment only; never commit real secrets.
 
-Optional persistent services:
-- DATABASE_URL: PostgreSQL connection URI from the database provider.
-- CLOUDINARY_URL: Cloudinary API environment URL from the Cloudinary console.
+- `SECRET_KEY`: a newly generated Django secret.
+- `DJANGO_DEBUG=False`
+- `DJANGO_ALLOWED_HOSTS=portfolio-9hff.onrender.com`
+- `CSRF_TRUSTED_ORIGINS=https://portfolio-9hff.onrender.com`
 
-The application intentionally keeps SQLite and local file storage as fallbacks for local development.
+Optional services:
+- `DATABASE_URL`: PostgreSQL connection URI.
+- `CLOUDINARY_URL`: Cloudinary API environment URL.
+
+If either optional variable is absent, the app falls back to SQLite or local filesystem storage. Those fallbacks are not durable on a free Render web service.
 
 ## Render commands
 
@@ -23,38 +24,57 @@ Build command:
 pip install -r requirements.txt && python manage.py collectstatic --noinput
 ```
 
-Start command after DATABASE_URL is configured:
+Start command when PostgreSQL and Cloudinary are both configured:
 ```sh
 python manage.py migrate --noinput && python manage.py sync_media_to_cloudinary --noinput && gunicorn my_portfolio.wsgi
 ```
 
-The media synchronization command requires CLOUDINARY_URL. Do not add it to the start command until Cloudinary has been configured.
+Start command when only PostgreSQL is configured:
+```sh
+python manage.py migrate --noinput && gunicorn my_portfolio.wsgi
+```
 
-## Supabase PostgreSQL
+Do not use the Cloudinary sync command before setting `CLOUDINARY_URL`; it intentionally stops with a clear error when storage is not configured.
 
-1. Create a Supabase project on the Free plan.
-2. In Project Settings / Database, obtain the connection string and use the appropriate connection mode for an external host.
-3. Add it to Render as DATABASE_URL. Do not commit it.
-4. Deploy and verify migrations complete before checking the website.
-5. Free projects can pause after a week of low activity; this is a hobby-tier constraint, not a guaranteed always-on production database.
+## PostgreSQL with Supabase Free
 
-The existing Render SQLite database is ephemeral. Before switching, export any records you have added manually. The seeded portfolio projects and skills are recreated by migration 0005.
+The Free plan currently includes a 500 MB database and 1 GB file storage, but a free project can pause after a week of low activity. It has no automatic backups on the free tier. This is suitable for a personal portfolio or hobby deployment, not a guaranteed always-on production database.
 
-## Cloudinary media
+For a Render-hosted Django service, use the **Session pooler** connection string from Supabase's Connect panel. Render's outbound network should be treated as IPv4-only for this setup; the session pooler is available over IPv4. Use the exact host and username copied from the dashboard rather than constructing them.
 
-1. Create a Cloudinary account and choose the free Image & Video plan.
-2. Copy the API environment URL to Render as CLOUDINARY_URL.
-3. Deploy the code with the storage setting enabled.
-4. The startup media sync uploads project image files that are tracked in the repository's media directory.
-5. Confirm every project thumbnail and case-study preview before removing any local media.
+1. Create a Supabase project in a region reasonably close to the Render service.
+2. Set a strong database password and save it securely.
+3. Open Connect and select Session pooler.
+4. Copy the PostgreSQL URI and percent-encode reserved characters in the password.
+5. Add the complete URI to Render as `DATABASE_URL`.
+6. Deploy, then verify that the `migrate` command completes and the homepage responds with HTTP 200.
 
-Cloudinary free usage is subject to monthly credits and usage limits.
+The existing Render SQLite database is ephemeral and may not contain important admin-created data. The seeded portfolio projects and skills are recreated by migration 0005. Export any manual changes before switching databases.
 
-## SEO checks
+## Cloudinary media storage
 
-- Homepage: /
-- AI Lab: /lab/
-- Sitemap: /sitemap.xml
-- Robots: /robots.txt
+Cloudinary Free currently includes 25 monthly credits. A credit represents 1,000 transformations or 1 GB of storage or image bandwidth; combined usage consumes credits. Monitor usage in Cloudinary's console.
 
-After deployment, open these routes and verify that the sitemap lists the homepage, AI Lab and project case studies.
+1. Create a Cloudinary account.
+2. Copy the API environment URL from the Cloudinary console.
+3. Add it to Render as `CLOUDINARY_URL`.
+4. Deploy the storage configuration.
+5. Run `python manage.py sync_media_to_cloudinary --noinput` once to upload project image files included in the repository's `media/` directory.
+6. Check every project thumbnail and case-study preview before considering the migration complete.
+
+New image uploads through Django admin will use Cloudinary when `CLOUDINARY_URL` is present. Keep your Cloudinary API URL private.
+
+## Data and media migration notes
+
+The migration helper uploads local tracked media files to Cloudinary using the existing names stored on each project. It skips assets that already exist in the cloud and reports local files it cannot find. It does not delete local files.
+
+Do not remove old local media until every asset has been checked on the public site.
+
+## SEO endpoints
+
+- Homepage: `/`
+- AI Lab: `/lab/`
+- Sitemap: `/sitemap.xml`
+- Robots policy: `/robots.txt`
+
+The sitemap includes the homepage, AI Lab and project case studies. Page templates include canonical URLs and Open Graph/Twitter metadata.
