@@ -26,3 +26,8 @@ class SkillAdmin(admin.ModelAdmin):
     list_editable = ("level",)
     search_fields = ("name",)
     ordering = ("name",)
+
+
+admin.site.site_header = "Portfolio Administration"
+admin.site.site_title = "Portfolio Admin"
+admin.site.index_title = "Manage portfolio content"
