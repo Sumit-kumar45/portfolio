@@ -5,11 +5,9 @@ from django.core.files import File
 from django.core.management.base import BaseCommand, CommandError
 from django.core.files.storage import default_storage
 
-from app.models import Project
-
 
 class Command(BaseCommand):
-    help = "Upload repository-backed project images to Supabase Storage."
+    help = "Upload repository-backed public media files to Supabase Storage."
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -25,21 +23,18 @@ class Command(BaseCommand):
                 "SUPABASE_STORAGE_* environment variables before syncing."
             )
 
-        names = list(
-            Project.objects.exclude(image="").values_list("image", flat=True)
-        )
-        local_media_root = Path(settings.MEDIA_ROOT)
+        media_root = Path(settings.MEDIA_ROOT)
+        if not media_root.is_dir():
+            raise CommandError(f"Media directory does not exist: {media_root}")
+
+        files = sorted(path for path in media_root.rglob("*") if path.is_file())
         uploaded = 0
-        missing = []
+        already_present = 0
 
-        for name in names:
-            source = local_media_root / name
-            if not source.is_file():
-                missing.append(name)
-                self.stderr.write(self.style.WARNING(f"Local file not found: {name}"))
-                continue
-
+        for source in files:
+            name = source.relative_to(media_root).as_posix()
             if default_storage.exists(name):
+                already_present += 1
                 self.stdout.write(f"Already in Supabase Storage: {name}")
                 continue
 
@@ -51,7 +46,6 @@ class Command(BaseCommand):
         self.stdout.write(
             self.style.SUCCESS(
                 f"Media sync complete: {uploaded} uploaded, "
-                f"{len(names) - uploaded - len(missing)} already present, "
-                f"{len(missing)} missing locally."
+                f"{already_present} already present, {len(files)} total files."
             )
         )
