@@ -37,7 +37,7 @@
         <div><span>TECHNOLOGY</span><strong>{% for item in project.stack_list %}{{ item }}{% if not forloop.last %} · {% endif %}{% empty %}See project details{% endfor %}</strong></div>
         <div><span>PROJECT TYPE</span><strong>{{ project.kicker|default:"Development project" }}</strong></div>
       </div>
-      {% if project.image %}<div class="case-preview"><img src="{{ project.image.url }}" alt="{{ project.title }} application preview" loading="lazy" decoding="async"></div>{% elif case_study.preview %}<div class="case-preview"><img src="{% get_media_prefix %}{{ case_study.preview }}" alt="{{ project.title }} application preview"></div>{% endif %}
+      {% if project.image %}<div class="case-preview"><img src="{{ project.image.url }}" alt="{{ project.title }} application preview" loading="lazy" decoding="async"></div>{% elif case_study_preview_url %}<div class="case-preview"><img src="{{ case_study_preview_url }}" alt="{{ project.title }} application preview" loading="lazy" decoding="async"></div>{% endif %}
       <div class="case-actions">{% if project.github_link %}<a class="button button-primary" href="{{ project.github_link }}" target="_blank" rel="noopener noreferrer">View source code <span>↗</span></a>{% endif %}{% if project.live_demo %}<a class="button button-quiet" href="{{ project.live_demo }}" target="_blank" rel="noopener noreferrer">Open live project <span>↗</span></a>{% endif %}</div>
     </section>
 
