@@ -5,7 +5,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090d">
-  <meta name="description" content="{{ project.title }} — project case study by Sumitraj Kumar.">
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+  <meta name="description" content="{{ project.title }} — {{ project.description|striptags|truncatechars:155 }}">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:title" content="{{ project.title }} — Case Study | Sumitraj Kumar">
+  <meta property="og:description" content="{{ project.description|striptags|truncatechars:200 }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ project.title }} — Case Study | Sumitraj Kumar">
+  <meta name="twitter:description" content="{{ project.description|striptags|truncatechars:200 }}">
   <title>{{ project.title }} — Case Study | Sumitraj Kumar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +38,7 @@
         <div><span>TECHNOLOGY</span><strong>{% for item in project.stack_list %}{{ item }}{% if not forloop.last %} · {% endif %}{% empty %}See project details{% endfor %}</strong></div>
         <div><span>PROJECT TYPE</span><strong>{{ project.kicker|default:"Development project" }}</strong></div>
       </div>
-      {% if project.image %}<div class="case-preview"><img src="{{ project.image.url }}" alt="{{ project.title }} application preview" loading="lazy" decoding="async"></div>{% elif case_study.preview %}<div class="case-preview"><img src="{% get_media_prefix %}{{ case_study.preview }}" alt="{{ project.title }} application preview"></div>{% endif %}
+      {% if project.image %}<div class="case-preview"><img src="{{ project.image.url }}" alt="{{ project.title }} application preview" loading="lazy" decoding="async"></div>{% elif case_study_preview_url %}<div class="case-preview"><img src="{{ case_study_preview_url }}" alt="{{ project.title }} application preview" loading="lazy" decoding="async"></div>{% endif %}
       <div class="case-actions">{% if project.github_link %}<a class="button button-primary" href="{{ project.github_link }}" target="_blank" rel="noopener noreferrer">View source code <span>↗</span></a>{% endif %}{% if project.live_demo %}<a class="button button-quiet" href="{{ project.live_demo }}" target="_blank" rel="noopener noreferrer">Open live project <span>↗</span></a>{% endif %}</div>
     </section>
 

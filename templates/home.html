@@ -5,9 +5,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090d">
-  <meta name="description" content="Sumitraj Kumar — Python developer building web applications and exploring AI, machine learning and data science.">
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+  <meta name="description" content="Sumitraj Kumar — Python developer building Django and web applications, exploring AI, machine learning and data science.">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
   <meta property="og:title" content="Sumitraj Kumar — Developer Portfolio">
   <meta property="og:description" content="Python development, thoughtful web applications and applied AI exploration.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sumitraj Kumar — Developer Portfolio">
+  <meta name="twitter:description" content="Python development, thoughtful web applications and applied AI exploration.">
   <title>Sumitraj Kumar — Developer & AI/ML</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +87,7 @@
         <div class="about-layout"><div class="about-statement"><span class="quote-mark">“</span><p>I enjoy turning ideas into working software — understanding the problem, shaping the experience and making the underlying system reliable.</p></div><div class="about-details"><p>I completed my Bachelor of Computer Applications in 2024. Since then, I've continued learning by building projects with Python, Django and web technologies, while developing my foundations in AI, machine learning and data analysis.</p><p>I'm especially interested in the space where software engineering meets intelligent systems: applications that are useful, understandable and thoughtfully built.</p><div class="about-facts"><div><span>EDUCATION</span><strong>Bachelor of Computer Applications</strong></div><div><span>PRIMARY FOCUS</span><strong>Python · Web · AI / ML</strong></div></div></div></div>
       </section>
 
-      <section class="contact-section" id="contact"><div class="section-wrap contact-inner"><p class="eyebrow">04 / HAVE A PROJECT IN MIND?</p><h2>Let's make<br><span>something meaningful.</span></h2><a class="contact-cta" href="mailto:sumitraj20102004@gmail.com">Start a conversation <span>↗</span></a><div class="contact-bottom"><a href="mailto:sumitraj20102004@gmail.com">sumitraj20102004@gmail.com</a><div class="social-links"><a href="https://github.com/Sumit-kumar45" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="/media/resume.pdf" target="_blank" rel="noopener noreferrer">RESUME ↗</a></div></div></div></section>
+      <section class="contact-section" id="contact"><div class="section-wrap contact-inner"><p class="eyebrow">04 / HAVE A PROJECT IN MIND?</p><h2>Let's make<br><span>something meaningful.</span></h2><a class="contact-cta" href="mailto:sumitraj20102004@gmail.com">Start a conversation <span>↗</span></a><div class="contact-bottom"><a href="mailto:sumitraj20102004@gmail.com">sumitraj20102004@gmail.com</a><div class="social-links"><a href="https://github.com/Sumit-kumar45" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="{{ resume_url }}" target="_blank" rel="noopener noreferrer">RESUME ↗</a></div></div></div></section>
     </main>
     <footer class="site-footer"><div class="section-wrap"><span>© <span id="current-year">2026</span> SUMITRAJ KUMAR</span><span>DESIGNED & BUILT WITH INTENTION</span><a href="#top">BACK TO TOP ↑</a></div></footer>
   </div>

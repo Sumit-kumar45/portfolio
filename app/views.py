@@ -1,4 +1,5 @@
 from django.shortcuts import render, get_object_or_404
+from django.core.files.storage import default_storage
 from .models import Project, Skill
 
 SKILL_NOTES = {
@@ -59,6 +60,7 @@ def home(request):
     return render(request, "home.html", {
         "projects": Project.objects.all(),
         "skill_groups": groups,
+        "resume_url": default_storage.url("resume.pdf"),
     })
 
 
@@ -123,7 +125,7 @@ CASE_STUDIES = {
             "The response content is described as coming from the training intents file.",
         ],
         "learning": "This project is an introduction to applying NLP and intent classification to a focused question-answering use case. It also provides a foundation for exploring evaluation, coverage and more advanced conversational systems.",
-        "preview": "projects/chat-bot.jpg",
+        "preview": "chat-bot.jpg",
         "architecture_note": "The flow reflects the supplied project description. Model architecture, training metrics and evaluation results have not been added because they were not present in the supplied portfolio source.",
     },
 }
@@ -152,6 +154,7 @@ def project_detail(request, project_id):
     return render(request, "project_detail.html", {
         "project": project,
         "case_study": case_study,
+        "case_study_preview_url": default_storage.url(case_study["preview"]) if case_study.get("preview") else "",
         "other_projects": Project.objects.exclude(pk=project.pk)[:2],
     })
 
