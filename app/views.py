@@ -104,7 +104,7 @@ CASE_STUDIES = {
             "Node.js and MongoDB are identified as the backend technologies in the project description.",
         ],
         "learning": "This project demonstrates connecting a user interface to an external recipe data source and presenting useful structured information to visitors.",
-        "preview": "projects/recipe_home.png",
+        "preview": "recipe_home.png",
         "architecture_note": "This is a high-level user journey reconstructed from the project description, not a claim about exact API endpoints or database collections.",
     },
     "eduquery": {
