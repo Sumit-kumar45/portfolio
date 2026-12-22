@@ -78,8 +78,8 @@ CASE_STUDIES = {
         ],
         "engineering": [
             "Django and Python provide the application backend.",
-            "SQLite is listed as the project database.",
-            "Cloudinary is included in the recorded technology stack.",
+            "SQLite supports the local development setup; production uses PostgreSQL.",
+            "Cloudinary provides hosted dish-image storage in the deployed application.",
             "The project separates customer ordering, kitchen work and owner configuration into distinct workflows.",
         ],
         "learning": "This project brings together multiple user roles and operational workflows in one web application. It is a useful demonstration of thinking beyond individual pages toward a complete product experience.",
